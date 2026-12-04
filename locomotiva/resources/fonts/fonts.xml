@@ -1,0 +1,7 @@
+<fonts>
+    <!-- Carattere 8x8 originale in stile arcade, a dimensione doppia (16x16),
+         per HUD e data. Due strati: "Line" (contorno nero, da disegnare a
+         x-1, y-1) e "Fill" (riempimento). '{' è il cuore. -->
+    <font id="BigLine" filename="big_line.fnt" antialias="false" />
+    <font id="BigFill" filename="big_fill.fnt" antialias="false" />
+</fonts>

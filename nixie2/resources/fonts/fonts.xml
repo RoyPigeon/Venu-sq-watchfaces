@@ -1,0 +1,9 @@
+<fonts>
+    <!-- Cifre dei tubi: tre strati con la stessa geometria (alone, corpo, nucleo) -->
+    <font id="NixHalo" filename="nixhalo.fnt" antialias="false" filter="0123456789" />
+    <font id="NixBody" filename="nixbody.fnt" antialias="false" filter="0123456789" />
+    <font id="NixCore" filename="nixcore.fnt" antialias="false" filter="0123456789" />
+    <!-- Testi della colonna destra: due strati (alone, nucleo) -->
+    <font id="SmHalo" filename="smhalo.fnt" antialias="false" filter=" ADEGILMOSUV0123456789.-" />
+    <font id="SmCore" filename="smcore.fnt" antialias="false" filter=" ADEGILMOSUV0123456789.-" />
+</fonts>

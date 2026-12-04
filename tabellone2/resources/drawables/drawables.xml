@@ -1,0 +1,10 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+    <!-- Pannello: fondo nero e punti spenti. Due soli colori: occupa pochissimo. -->
+    <bitmap id="Panel" filename="panel.png" dithering="none">
+        <palette disableTransparency="true">
+            <color>000000</color>
+            <color>005500</color>
+        </palette>
+    </bitmap>
+</drawables>

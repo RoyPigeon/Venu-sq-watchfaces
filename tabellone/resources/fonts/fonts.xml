@@ -1,0 +1,4 @@
+<fonts>
+    <font id="FlapBig" filename="flapbig.fnt" antialias="true" filter="0123456789" />
+    <font id="FlapSmall" filename="flapsmall.fnt" antialias="true" filter="ABCDEFGHIKLMNOPRSTUVWXYZ0123456789%" />
+</fonts>

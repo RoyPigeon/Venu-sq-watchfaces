@@ -1,0 +1,6 @@
+<fonts>
+    <!-- Carattere 8x8 originale. Celle fisse: 16x16 (piccolo) e 24x32 (grande).
+         Nel carattere piccolo '{' è il cuore e '}' la busta. -->
+    <font id="TermSmall" filename="termsmall.fnt" antialias="false" />
+    <font id="TermBig" filename="termbig.fnt" antialias="false" />
+</fonts>

@@ -1,0 +1,9 @@
+<resources>
+    <font id="SegBig" filename="seg_big.fnt" antialias="false"/>
+    <font id="SegBigO" filename="seg_big_o.fnt" antialias="false"/>
+    <font id="SegSmall" filename="seg_small.fnt" antialias="false"/>
+    <font id="SegSmallO" filename="seg_small_o.fnt" antialias="false"/>
+    <font id="Label" filename="label.fnt" antialias="false"/>
+    <font id="Planet" filename="planet.fnt" antialias="false"/>
+    <font id="Cardinal" filename="cardinal.fnt" antialias="false"/>
+</resources>

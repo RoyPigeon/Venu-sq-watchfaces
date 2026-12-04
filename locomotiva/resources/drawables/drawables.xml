@@ -1,0 +1,27 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+    <!-- Sfondo: 8 colori, con la tavolozza dichiarata occupa la metà della memoria -->
+    <bitmap id="Background" filename="background.png" dithering="none">
+        <palette disableTransparency="true">
+            <color>0055AA</color><color>00AAFF</color><color>55AAFF</color><color>AAFFFF</color>
+            <color>FFAA55</color><color>AA5500</color><color>FFFFAA</color><color>000000</color>
+        </palette>
+    </bitmap>
+    <bitmap id="Loco" filename="loco.png" dithering="none" />
+    <bitmap id="Ring" filename="ring.png" dithering="none" />
+    <bitmap id="Grenade" filename="grenade.png" dithering="none" />
+    <bitmap id="Curtain" filename="curtain.png" dithering="none" />
+    <bitmap id="Fade1" filename="fade1.png" dithering="none" />
+    <bitmap id="Fade2" filename="fade2.png" dithering="none" />
+    <bitmap id="Fade3" filename="fade3.png" dithering="none" />
+    <bitmap id="Brass0" filename="brass0.png" dithering="none" />
+    <bitmap id="Brass1" filename="brass1.png" dithering="none" />
+    <bitmap id="Brass2" filename="brass2.png" dithering="none" />
+    <bitmap id="Brass3" filename="brass3.png" dithering="none" />
+    <bitmap id="Brass4" filename="brass4.png" dithering="none" />
+    <bitmap id="Brass5" filename="brass5.png" dithering="none" />
+    <bitmap id="Brass6" filename="brass6.png" dithering="none" />
+    <bitmap id="Brass7" filename="brass7.png" dithering="none" />
+    <bitmap id="Brass8" filename="brass8.png" dithering="none" />
+    <bitmap id="Brass9" filename="brass9.png" dithering="none" />
+</drawables>

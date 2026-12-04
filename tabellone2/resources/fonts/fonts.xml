@@ -1,0 +1,6 @@
+<fonts>
+    <!-- Caratteri a matrice di punti 5x7, disegnati da zero: solo i punti accesi.
+         I punti spenti sono nell'immagine di sfondo. '&' è il cuore, '@' la busta. -->
+    <font id="DotBig" filename="dotbig.fnt" antialias="false" />
+    <font id="DotSmall" filename="dotsmall.fnt" antialias="false" />
+</fonts>

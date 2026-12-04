@@ -1,0 +1,4 @@
+<fonts>
+    <font id="Numerals" filename="numerals.fnt" antialias="false" filter="0123456789" />
+    <font id="DateFont" filename="datefont.fnt" antialias="false" filter=" ABCDEFGHIKLMNOPRSTUVZ0123456789" />
+</fonts>

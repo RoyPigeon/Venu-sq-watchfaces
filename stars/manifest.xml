@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="0f095ffacf82437d9ab15b72b4d61e70"
+                    type="watchface"
+                    name="@Strings.AppName"
+                    entry="StarsApp"
+                    launcherIcon="@Drawables.LauncherIcon"
+                    minApiLevel="3.0.0">
+        <iq:products>
+            <iq:product id="venusq"/>
+            <iq:product id="venusqm"/>
+        </iq:products>
+        <iq:permissions/>
+        <iq:languages>
+            <iq:language>ita</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>
