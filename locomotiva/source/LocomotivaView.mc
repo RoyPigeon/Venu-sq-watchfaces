@@ -263,19 +263,23 @@ class LocomotivaView extends WatchUi.WatchFace {
         return Math.asin(s) / rad;
     }
 
-    // Ultima posizione nota all'orologio: da un'attività con GPS o dal meteo.
+    // Ultima posizione nota all'orologio: dal meteo o da un'attività con GPS.
     function updateLocation() as Void {
+        // Prima il meteo, che il telefono aggiorna spesso con la posizione attuale;
+        // poi l'ultima attività con GPS, che può essere vecchia.
         var loc = null;
-        var info = Activity.getActivityInfo();
-        if (info != null) {
-            var cl = info.currentLocation;
-            if (cl != null) { loc = cl.toDegrees(); }
-        }
-        if (loc == null && (Toybox has :Weather)) {
+        if (Toybox has :Weather) {
             var cond = Weather.getCurrentConditions();
             if (cond != null) {
                 var wl = cond.observationLocationPosition;
                 if (wl != null) { loc = wl.toDegrees(); }
+            }
+        }
+        if (loc == null) {
+            var info = Activity.getActivityInfo();
+            if (info != null) {
+                var cl = info.currentLocation;
+                if (cl != null) { loc = cl.toDegrees(); }
             }
         }
         if (loc != null && loc[0] != null && loc[0].abs() <= 90 && loc[1].abs() <= 180

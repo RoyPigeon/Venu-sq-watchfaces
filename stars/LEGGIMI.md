@@ -11,7 +11,7 @@ Il quadrante mostra il cielo che hai sopra la testa in questo momento, in proiez
 
 ## Posizione
 
-Un quadrante non può accendere il GPS. Stars usa quindi l'ultima posizione nota all'orologio, presa dall'ultima attività con GPS o, se c'è, dalla posizione del meteo. La posizione resta salvata. Finché l'orologio non ne conosce una, il cielo è quello di Roma. Se ti sposti molto, basta avviare e chiudere un'attività con GPS.
+Un quadrante non può accendere il GPS. Stars usa quindi la posizione del meteo, che il telefono aggiorna di continuo mentre è collegato, e se il meteo non c'è quella dell'ultima attività con GPS. La posizione resta salvata. Finché l'orologio non ne conosce una, il cielo è quello di Roma.
 
 ## Animazioni e consumi
 

@@ -19,7 +19,7 @@ L'ambientazione segue il Sole vero del posto in cui ti trovi:
 - **Tramonto e alba**: con il Sole tra +6° e -6°, cioè per poco più di un'ora intorno al tramonto e all'alba. Il cielo è viola e arancio, il sole tocca l'orizzonte e la locomotiva prende una luce calda.
 - **Notte**: con il Sole sotto i -6°. Ci sono le stelle e la Luna, la cabina è illuminata e il faro è acceso, con il suo cono di luce sul binario.
 
-Il quadrante non può accendere il GPS, quindi usa l'ultima posizione nota all'orologio, presa da un'attività con GPS o dal meteo. Finché non ne conosce una, usa Roma. Il controllo avviene una volta al minuto e in memoria resta solo l'ambientazione del momento, quindi i consumi non cambiano.
+Il quadrante non può accendere il GPS, quindi usa la posizione del meteo, che il telefono aggiorna di continuo mentre è collegato. Se il meteo non c'è, usa l'ultima attività con GPS. Finché non conosce nessuna posizione, usa Roma. Il controllo avviene una volta al minuto e in memoria resta solo l'ambientazione del momento, quindi i consumi non cambiano.
 
 ## Animazioni
 
