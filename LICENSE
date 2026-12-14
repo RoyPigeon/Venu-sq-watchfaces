@@ -25,7 +25,7 @@ SOFTWARE.
 Some files are distributed under their own licenses, as listed in README.md
 and in each watch face's CREDITI.md / LEGGIMI.md:
 
-- locomotiva/resources/drawables/loco.png: CC BY-SA 3.0 (derived from a photo
+- locomotiva/resources/drawables/loco*.png: CC BY-SA 3.0 (derived from a photo
   by Laura Scudder, Wikimedia Commons)
 - fonts in binario, tabellone, nixie, nixie2: derived from osifont,
   GNU GPL v2 with font exception

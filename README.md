@@ -13,7 +13,7 @@ Otto quadranti per Garmin **Venu Sq** e **Venu Sq Music** (schermo 240×240), sc
 | ![Nixie](nixie/anteprima.png) | ![Nixie 2](nixie2/anteprima.png) |
 | **[Nixie](nixie/)**: quattro cifre nixie in una piastra di metallo | **[Nixie 2](nixie2/)**: tubi nixie interi, con griglia e zoccoli |
 | ![Locomotiva](locomotiva/anteprima.png) | ![Stars](stars/anteprima.png) |
-| **[Locomotiva](locomotiva/)**: una diesel americana in pixel art che avanza nel deserto, con le cifre di ottone | **[Stars](stars/)**: il cielo visibile sopra di te in questo momento, con costellazioni, pianeti e Luna |
+| **[Locomotiva](locomotiva/)**: una diesel americana in pixel art che avanza nel deserto, con le cifre di ottone; di giorno, al tramonto o di notte secondo il Sole vero | **[Stars](stars/)**: il cielo visibile sopra di te in questo momento, con costellazioni, pianeti e Luna |
 
 In ogni cartella c'è un `LEGGIMI.md` con le funzioni, le animazioni e come personalizzarlo, più una GIF animata.
 
@@ -44,7 +44,7 @@ Il codice e la grafica originale sono distribuiti con licenza **MIT** (vedi `LIC
 
 | File | Origine | Licenza |
 |---|---|---|
-| `locomotiva/resources/drawables/loco.png` | foto di Laura Scudder, Wikimedia Commons | CC BY-SA 3.0 |
+| `locomotiva/resources/drawables/loco*.png` | foto di Laura Scudder, Wikimedia Commons | CC BY-SA 3.0 |
 | caratteri di Binario, Tabellone, Nixie e Nixie 2 | [osifont](https://github.com/hikikomori82/osifont) | GPL v2 con eccezione per i font |
 | scritte di Stars (`label`, `planet`, `cardinal`) | Liberation Sans Narrow | GPL v2 con eccezione per i font |
 | catalogo stellare di Stars (`sky.json`) | [d3-celestial](https://github.com/ofrohn/d3-celestial), dati Hipparcos | BSD-3-Clause |

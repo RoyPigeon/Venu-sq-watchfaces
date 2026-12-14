@@ -9,6 +9,18 @@ Una diesel americana con il muso a bulldog, in livrea mimetica con le strisce gi
 
 L'ora segue l'impostazione 12/24 ore dell'orologio.
 
+## Giorno, tramonto, notte
+
+![Le tre ambientazioni](ambientazioni.png)
+
+L'ambientazione segue il Sole vero del posto in cui ti trovi:
+
+- **Giorno**: con il Sole più alto di 6° sull'orizzonte.
+- **Tramonto e alba**: con il Sole tra +6° e -6°, cioè per poco più di un'ora intorno al tramonto e all'alba. Il cielo è viola e arancio, il sole tocca l'orizzonte e la locomotiva prende una luce calda.
+- **Notte**: con il Sole sotto i -6°. Ci sono le stelle e la Luna, la cabina è illuminata e il faro è acceso, con il suo cono di luce sul binario.
+
+Il quadrante non può accendere il GPS, quindi usa l'ultima posizione nota all'orologio, presa da un'attività con GPS o dal meteo. Finché non ne conosce una, usa Roma. Il controllo avviene una volta al minuto e in memoria resta solo l'ambientazione del momento, quindi i consumi non cambiano.
+
 ## Animazioni
 
 - **Binario e sobbalzo**: le sporgenze delle traversine scorrono verso sinistra. A ogni traversina che passa sotto il carrello la locomotiva si alza di un pixel e ricade, una volta ogni 600 ms (`TIE_MS`).
@@ -29,9 +41,10 @@ Tutto si trova in `source/LocomotivaView.mc`:
 
 - **Posizioni**: `HH_X`, `HH_Y`, `MM_X`, `MM_Y`, `DOT_X`, `DOT_Y`, `LOCO_Y`, `DATE_Y`.
 - **Tempi**: `FRAME_MS`, `TIE_MS`, `FADE_MS`.
+- **Ambientazioni**: `SUN_DAY` e `SUN_NIGHT` sono le altezze del Sole in cui cambiano; `DEFAULT_LAT` e `DEFAULT_LON` sono la posizione di partenza.
 - **Binario**: la prospettiva è in `yNear`, `yFar` e `tieX`.
 
-Le immagini sono in `resources/drawables`: lo sfondo, la locomotiva, le dieci cifre di ottone (`brass0`–`brass9`), la ghiera, la granata, il sipario e le tre retinature dell'accensione. Il carattere dell'HUD e della data è in `resources/fonts` (`big_fill` e `big_line`): è disegnato da zero su una griglia 8×8 e ingrandito due volte.
+Le immagini sono in `resources/drawables`: gli sfondi e le locomotive delle tre ambientazioni (`background`, `background_dusk`, `background_night`, `loco`, `loco_dusk`, `loco_night`), le dieci cifre di ottone (`brass0`–`brass9`), la ghiera, la granata, il sipario e le tre retinature dell'accensione. Il carattere dell'HUD e della data è in `resources/fonts` (`big_fill` e `big_line`): è disegnato da zero su una griglia 8×8 e ingrandito due volte.
 
 ## Crediti
 
@@ -41,10 +54,11 @@ L'immagine della locomotiva (`resources/drawables/loco.png`) è un'opera derivat
 - **Licenza originale**: Creative Commons Attribuzione - Condividi allo stesso modo 3.0 Unported (CC BY-SA 3.0): https://creativecommons.org/licenses/by-sa/3.0/
 - **Modifiche apportate**:
   - la foto è stata ritagliata, scontornata e ridotta a pixel art con la tavolozza del Venu Sq;
+  - le versioni per il tramonto e la notte (`loco_dusk.png`, `loco_night.png`) sono la stessa immagine ricolorata, con il faro acceso di notte;
   - il giallo della livrea è stato sostituito con una mimetica e le strisce nere con strisce gialle;
   - scritte, numero e marchi della ferrovia sono stati rimossi;
   - parabrezza, fari, finestrini, porta, scaletta, tromba e manichette sono stati ridisegnati a mano.
 
-L'immagine della locomotiva è quindi distribuita anch'essa con licenza **CC BY-SA 3.0**, come richiede la licenza originale. Il resto del quadrante (codice, sfondo, caratteri, cifre di ottone, granate e altri elementi grafici) è un lavoro originale.
+Le immagini della locomotiva sono quindi distribuite anch'esse con licenza **CC BY-SA 3.0**, come richiede la licenza originale. Il resto del quadrante (codice, sfondi, caratteri, cifre di ottone, granate e altri elementi grafici) è un lavoro originale.
 
 Se condividi il quadrante, tieni insieme ai file questa sezione dei crediti.

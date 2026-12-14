@@ -7,7 +7,23 @@
             <color>FFAA55</color><color>AA5500</color><color>FFFFAA</color><color>000000</color>
         </palette>
     </bitmap>
+    <!-- Tramonto e alba: 7 colori -->
+    <bitmap id="BackgroundDusk" filename="background_dusk.png" dithering="none">
+        <palette disableTransparency="true">
+            <color>550055</color><color>AA5555</color><color>FF5500</color><color>FFAA00</color>
+            <color>FFFF55</color><color>550000</color><color>AA5500</color>
+        </palette>
+    </bitmap>
+    <!-- Notte: 8 colori, il cono del faro è già disegnato nello sfondo -->
+    <bitmap id="BackgroundNight" filename="background_night.png" dithering="none">
+        <palette disableTransparency="true">
+            <color>000000</color><color>000055</color><color>0055AA</color><color>550055</color>
+            <color>5555AA</color><color>AAAA55</color><color>FFFFAA</color><color>FFFFFF</color>
+        </palette>
+    </bitmap>
     <bitmap id="Loco" filename="loco.png" dithering="none" />
+    <bitmap id="LocoDusk" filename="loco_dusk.png" dithering="none" />
+    <bitmap id="LocoNight" filename="loco_night.png" dithering="none" />
     <bitmap id="Ring" filename="ring.png" dithering="none" />
     <bitmap id="Grenade" filename="grenade.png" dithering="none" />
     <bitmap id="Curtain" filename="curtain.png" dithering="none" />

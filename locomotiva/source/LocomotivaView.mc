@@ -1,5 +1,6 @@
 import Toybox.ActivityMonitor;
 import Toybox.Activity;
+import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -8,6 +9,7 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.Timer;
 import Toybox.WatchUi;
+import Toybox.Weather;
 
 // Quadrante "Locomotiva": una diesel a muso di bulldog in livrea mimetica
 // avanza nel deserto, in stile sala giochi.
@@ -26,6 +28,10 @@ import Toybox.WatchUi;
 //   pixel e ricade: binario e sobbalzo hanno lo stesso ritmo (TIE_MS);
 // - il punto rosso lampeggia mezzo secondo acceso e mezzo spento;
 // - al risveglio lo schermo si accende dal nero a gradini, come un cabinato.
+//
+// Ambientazione secondo l'altezza del Sole nel luogo dell'ultima posizione nota:
+// giorno sopra i 6°, tramonto (o alba) tra +6° e -6°, notte sotto i -6°.
+// Si ricontrolla una volta al minuto; in memoria c'è solo lo sfondo del momento.
 class LocomotivaView extends WatchUi.WatchFace {
 
     // --- Colori (valori "sicuri" per display a 64 colori) -------------------
@@ -55,6 +61,12 @@ class LocomotivaView extends WatchUi.WatchFace {
     const TIE_MS   = 600;     // una traversina (e un sobbalzo) ogni 600 ms
     const FADE_MS  = 100;     // durata di ogni gradino dell'accensione
 
+    // --- Giorno, tramonto, notte --------------------------------------------
+    const SUN_DAY = 6.0;      // sopra: giorno
+    const SUN_NIGHT = -6.0;   // sotto: notte; in mezzo: tramonto o alba
+    const DEFAULT_LAT = 41.90d;   // Roma, finché l'orologio non conosce una posizione
+    const DEFAULT_LON = 12.50d;
+
     const DAYS   = ["DOM", "LUN", "MAR", "MER", "GIO", "VEN", "SAB"];
     const MONTHS = ["GEN", "FEB", "MAR", "APR", "MAG", "GIU",
                     "LUG", "AGO", "SET", "OTT", "NOV", "DIC"];
@@ -72,14 +84,22 @@ class LocomotivaView extends WatchUi.WatchFace {
     var _secStartMs = 0;
     var _fadeOn = false;         // accensione dal nero in corso
     var _fadeStart = 0;
+    var _phase = -1;             // 0 giorno, 1 tramonto o alba, 2 notte
+    var _lastMin = -1;
+    var _lat; var _lon;
 
     function initialize() {
         WatchFace.initialize();
+        var saved = Application.Storage.getValue("loc");
+        if (saved != null) {
+            _lat = saved[0]; _lon = saved[1];
+        } else {
+            _lat = DEFAULT_LAT; _lon = DEFAULT_LON;
+        }
     }
 
     function onLayout(dc as Dc) as Void {
-        _bg = WatchUi.loadResource(Rez.Drawables.Background);
-        _loco = WatchUi.loadResource(Rez.Drawables.Loco);
+        updatePhase();
         _ring = WatchUi.loadResource(Rez.Drawables.Ring);
         _grenade = WatchUi.loadResource(Rez.Drawables.Grenade);
         _curtain = WatchUi.loadResource(Rez.Drawables.Curtain);
@@ -105,6 +125,10 @@ class LocomotivaView extends WatchUi.WatchFace {
         }
         var t = System.getClockTime();
         _now = System.getTimer();
+        if (t.min != _lastMin) {
+            _lastMin = t.min;
+            updatePhase();
+        }
         if (t.sec != _lastSec) {
             _lastSec = t.sec;
             _secStartMs = _now;
@@ -191,6 +215,74 @@ class LocomotivaView extends WatchUi.WatchFace {
                 }
             } else {
                 _fadeOn = false;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // Giorno, tramonto, notte
+
+    // Sceglie l'ambientazione e, se cambia, carica sfondo e locomotiva giusti
+    // dopo aver liberato i precedenti.
+    function updatePhase() as Void {
+        updateLocation();
+        var alt = sunAltitude(_lat, _lon);
+        var ph = alt >= SUN_DAY ? 0 : (alt >= SUN_NIGHT ? 1 : 2);
+        if (ph == _phase && _bg != null) {
+            return;
+        }
+        _phase = ph;
+        _bg = null;
+        _loco = null;
+        if (ph == 0) {
+            _bg = WatchUi.loadResource(Rez.Drawables.Background);
+            _loco = WatchUi.loadResource(Rez.Drawables.Loco);
+        } else if (ph == 1) {
+            _bg = WatchUi.loadResource(Rez.Drawables.BackgroundDusk);
+            _loco = WatchUi.loadResource(Rez.Drawables.LocoDusk);
+        } else {
+            _bg = WatchUi.loadResource(Rez.Drawables.BackgroundNight);
+            _loco = WatchUi.loadResource(Rez.Drawables.LocoNight);
+        }
+    }
+
+    // Altezza del Sole in gradi (formula approssimata, errore sotto il mezzo grado).
+    function sunAltitude(lat, lon) {
+        var rad = 0.017453292519943295d;
+        var d = (Time.now().value().toDouble() - 946728000.0d) / 86400.0d;   // giorni dal J2000
+        var g = (357.529d + 0.98560028d * d) * rad;
+        var q = 280.459d + 0.98564736d * d;
+        var l = (q + 1.915d * Math.sin(g) + 0.020d * Math.sin(2 * g)) * rad;
+        var e = (23.439d - 0.00000036d * d) * rad;
+        var ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l));
+        var dec = Math.asin(Math.sin(e) * Math.sin(l));
+        var gmst = 280.46061837d + 360.98564736629d * d;
+        var ha = (gmst + lon) * rad - ra;
+        var la = lat * rad;
+        var s = Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha);
+        return Math.asin(s) / rad;
+    }
+
+    // Ultima posizione nota all'orologio: da un'attività con GPS o dal meteo.
+    function updateLocation() as Void {
+        var loc = null;
+        var info = Activity.getActivityInfo();
+        if (info != null) {
+            var cl = info.currentLocation;
+            if (cl != null) { loc = cl.toDegrees(); }
+        }
+        if (loc == null && (Toybox has :Weather)) {
+            var cond = Weather.getCurrentConditions();
+            if (cond != null) {
+                var wl = cond.observationLocationPosition;
+                if (wl != null) { loc = wl.toDegrees(); }
+            }
+        }
+        if (loc != null && loc[0] != null && loc[0].abs() <= 90 && loc[1].abs() <= 180
+                && !(loc[0] == 0 && loc[1] == 0)) {
+            if (loc[0] != _lat || loc[1] != _lon) {
+                _lat = loc[0].toDouble(); _lon = loc[1].toDouble();
+                Application.Storage.setValue("loc", [_lat, _lon]);
             }
         }
     }
